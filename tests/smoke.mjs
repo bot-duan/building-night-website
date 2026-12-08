@@ -1,6 +1,6 @@
 import { chromium } from "@playwright/test";
 import { mkdir, writeFile } from "node:fs/promises";
-const base = process.env.BASE_URL || "http://127.0.0.1:4173/building-night/";
+const base = process.env.BASE_URL || "http://127.0.0.1:4173/building-night-website/";
 await mkdir("test-results", { recursive: true });
 const browser = await chromium.launch({ headless: true });
 const page = await browser.newPage({ viewport: { width: 1440, height: 1000 } });

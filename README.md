@@ -9,7 +9,7 @@ Node.js 22.12+（或支持当前 Vite 的新版 Node）与 npm。
 ```sh
 npm ci
 npm run dev
-# 打开 http://localhost:5173/building-night/
+# 打开 http://localhost:5173/building-night-website/
 npm run typecheck
 npm run build
 npm run preview
@@ -22,7 +22,7 @@ npm run preview
 - `/#/events/01/outline` 完整大纲，可打印／下载 Markdown
 - `/#/events/01/slides?slide=1` Reveal.js 演示
 
-上面路径均位于 `/building-night/` 部署前缀下。演示使用方向键、触控或屏幕按钮；Esc 总览，工具栏进入全屏。手机横屏更适合观看演示。
+上面路径均位于 `/building-night-website/` 部署前缀下。演示使用方向键、触控或屏幕按钮；Esc 总览，工具栏进入全屏。手机横屏更适合观看演示。
 
 ## 内容维护
 
@@ -36,9 +36,9 @@ npm run preview
 
 ## GitHub Pages
 
-仓库建议名 `building-night`。在仓库 Settings → Pages → Build and deployment 中选择 **GitHub Actions**。推送 `main` 或手动运行 Deploy GitHub Pages。工作流构建 `dist`，上传 Pages artifact 并部署。
+仓库建议名 `building-night-website`。在仓库 Settings → Pages → Build and deployment 中选择 **GitHub Actions**。推送 `main` 或手动运行 Deploy GitHub Pages。工作流构建 `dist`，上传 Pages artifact 并部署。
 
-Vite `base` 为 `/building-night/`。改仓库名或使用自定义域名时，应调整 `vite.config.ts` 中的 base。HashRouter 支持刷新深链接，无服务器重写要求。Reveal 自身 hash/history 禁用，页码以路由 query 同步。
+Vite `base` 为 `/building-night-website/`。改仓库名或使用自定义域名时，应调整 `vite.config.ts` 中的 base。HashRouter 支持刷新深链接，无服务器重写要求。Reveal 自身 hash/history 禁用，页码以路由 query 同步。
 
 ## 浏览器回归
 
@@ -48,7 +48,7 @@ npx playwright install chromium
 npm run test:e2e
 ```
 
-测试默认访问 `http://127.0.0.1:4173/building-night/`，可用 `BASE_URL` 覆盖（如线上 Pages URL）。证据输出在被 Git 忽略的 `test-results/`。
+测试默认访问 `http://127.0.0.1:4173/building-night-website/`，可用 `BASE_URL` 覆盖（如线上 Pages URL）。证据输出在被 Git 忽略的 `test-results/`。
 
 ## 素材与来源
 

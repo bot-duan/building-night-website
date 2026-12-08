@@ -29,7 +29,7 @@
 
 ## 技术与发布
 
-Vite base=/building-night/；依赖锁文件；Actions npm ci → typecheck → build → upload/deploy Pages。无外部字体依赖，资源随包部署。React StrictMode 下正确销毁 Reveal，避免重复监听。大纲内目录用程序滚动避免与 HashRouter 冲突。
+Vite base=/building-night-website/；依赖锁文件；Actions npm ci → typecheck → build → upload/deploy Pages。无外部字体依赖，资源随包部署。React StrictMode 下正确销毁 Reveal，避免重复监听。大纲内目录用程序滚动避免与 HashRouter 冲突。
 
 ## 验收
 
