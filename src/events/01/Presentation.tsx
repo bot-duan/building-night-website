@@ -1,3 +1,5 @@
+import "./styles.css";
+import "./workshop-deck.css";
 import { useEffect, useRef, useState } from "react";
 import { Link, useSearchParams } from "react-router-dom";
 import Reveal from "reveal.js";
@@ -10,8 +12,8 @@ import {
   Maximize,
   Minimize,
 } from "lucide-react";
-import { slides, states } from "./content/event";
-import { Companion } from "./App";
+import { slides } from "./slides";
+import { Cat, OpeningDemo, poses } from "./OpeningDemo";
 const bounded = (value: string | null) =>
   Math.min(slides.length, Math.max(1, Number.parseInt(value || "1", 10) || 1));
 export default function Presentation() {
@@ -52,6 +54,7 @@ export default function Presentation() {
         : "fade",
       keyboard: true,
       keyboardCondition: (e: KeyboardEvent) =>
+        (["ArrowLeft", "ArrowRight", "Escape"].includes(e.key) && !!(e.target as HTMLElement | null)?.closest(".opening button")) ||
         !(e.target as HTMLElement | null)?.closest(
           "button, a, input, textarea, select",
         ),
@@ -159,72 +162,26 @@ export default function Presentation() {
         aria-label="活动演示，使用左右方向键翻页，Esc 查看总览"
       >
         <div className="slides">
-          {slides.map((s, i) => (
-            <section
-              key={s.eyebrow}
-              className={`slide-content slide-${s.kind}`}
-            >
-              <div className="slide-top">
-                <span className="mono">{s.eyebrow}</span>
-                <span className="slide-star">✳</span>
-              </div>
-              <div className="slide-body">
-                <div className="slide-copy">
-                  <h1>
-                    {s.title.split("\n").map((line, j) => (
-                      <span key={line}>
-                        {line}
-                        {j === 0 && <br />}
-                      </span>
-                    ))}
-                  </h1>
-                  <p>{s.body}</p>
+          {slides.map((slide, index) => (
+            <section key={slide.title} className="slide-content">
+              <div className="workshop-frame">
+                <div className="workshop-time">{slide.phase.title}　·　建议 {slide.phase.time} 起，共 {slide.phase.duration} 分钟</div>
+                <div className="workshop-spread">
+                  <div className="workshop-copy">
+                    <h1>{slide.title}</h1>
+                    <p>{slide.body}</p>
+                  </div>
+                  {slide.quote && <blockquote>{slide.quote}</blockquote>}
+                  {slide.rows && <ul>{slide.rows.map(row => <li key={row}>{row}</li>)}</ul>}
+                  {slide.art === "cover" && <div className="demo-slide"><Cat /></div>}
+                  {slide.art === "demo" && (current === index + 1
+                    ? <OpeningDemo />
+                    : <div className="demo-slide"><Cat /></div>)}
+                  {slide.art === "states" && <div className="pose-sheet">
+                    {poses.map(([pose, label]) => <figure key={pose}><Cat pose={pose} /><figcaption>{label}</figcaption></figure>)}
+                  </div>}
                 </div>
-                <div className="slide-art">
-                  {s.kind === "states" ? (
-                    <div className="slide-state-grid">
-                      {states.map((st, j) => (
-                        <div key={st.en}>
-                          <Companion state={j} />
-                          <span className="mono">
-                            0{j + 1} / {st.name}
-                          </span>
-                        </div>
-                      ))}
-                    </div>
-                  ) : s.kind === "words" ? (
-                    <div className="slide-word-art">
-                      <span>{i === 6 ? "↻" : i === 10 ? "↗" : "✳"}</span>
-                      <small>
-                        {i === 6
-                          ? "TRY. SEE. REPEAT."
-                          : i === 10
-                            ? "SHIP SOMETHING REAL."
-                            : "HUMAN IDEAS. AI HANDS."}
-                      </small>
-                    </div>
-                  ) : s.kind === "build" ? (
-                    <div className="build-art">
-                      <div>
-                        IDEA <span>↘</span>
-                      </div>
-                      <div>
-                        MAKE <span>↗</span>
-                      </div>
-                      <div>
-                        PLAY <span>✳</span>
-                      </div>
-                    </div>
-                  ) : (
-                    <Companion state={i === 8 ? 1 : i === 11 ? 3 : 0} large />
-                  )}
-                </div>
-              </div>
-              <div className="slide-bottom">
-                <span>{s.tag}</span>
-                <span className="mono">
-                  {String(i + 1).padStart(2, "0")} / {slides.length}
-                </span>
+                {slide.takeaway && <p className="workshop-note">{slide.takeaway}</p>}
               </div>
             </section>
           ))}
@@ -259,7 +216,6 @@ export default function Presentation() {
             <ChevronRight size={20} />
           </button>
         </div>
-        <span className="mono footer-slide-label">ONE NIGHT. ONE THING.</span>
       </footer>
       {error && (
         <div role="status" className="presentation-notice">

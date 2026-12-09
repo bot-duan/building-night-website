@@ -1,0 +1,60 @@
+.workshop-frame {
+  height: 100%;
+  display: grid;
+  grid-template-rows: auto 1fr auto;
+  gap: 28px;
+  color: #fff4e5;
+}
+.workshop-time {
+  border-bottom: 1px solid #70584a;
+  padding-bottom: 18px;
+  color: #e5baa1;
+  font: 500 23px/1.4 system-ui, sans-serif;
+}
+.workshop-spread {
+  display: grid;
+  grid-template-columns: 1.1fr 1fr;
+  align-items: center;
+  gap: 65px;
+}
+.workshop-copy h1 {
+  font-size: 70px;
+  line-height: 1.18;
+  letter-spacing: -.035em;
+  white-space: pre-line;
+  margin: 0 0 28px;
+}
+.workshop-copy p {font-size: 28px; line-height: 1.65; color: #e0d0c4}
+.workshop-spread blockquote {
+  margin: 0;
+  padding: 42px 34px;
+  border-left: 6px solid #f47753;
+  background: #362b28;
+  color: #ffc3a1;
+  font: 600 45px/1.55 Georgia,"Songti SC",serif;
+  white-space: pre-line;
+}
+.workshop-spread ul {list-style:none;padding:0;margin:0}
+.workshop-spread li {font-size:30px;line-height:1.5;padding:19px 0;border-top:1px solid #776457}
+.workshop-note {color:#ffc3a1;border-top:1px solid #70584a;padding-top:15px;font-size:24px;line-height:1.5}
+.pose-sheet {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.pose-sheet figure {margin:0;background:#e7c5b4;color:#302a27;display:grid;justify-items:center;padding:8px 0 14px}
+.pose-sheet .demo-cat {width:100%}
+.pose-sheet figcaption {font-size:23px}
+.portrait-deck .workshop-frame {gap:18px}
+.portrait-deck .workshop-time {font-size:20px;padding-bottom:12px}
+.portrait-deck .workshop-spread {grid-template-columns:1fr;align-content:center;gap:30px}
+.portrait-deck .workshop-copy h1 {font-size:49px;margin-bottom:18px}
+.portrait-deck .workshop-copy p {font-size:26px;line-height:1.55}
+.portrait-deck .workshop-spread blockquote {font-size:34px;padding:23px}
+.portrait-deck .workshop-spread li {font-size:25px;padding:11px 0}
+.portrait-deck .workshop-note {font-size:21px}
+.portrait-deck .pose-sheet {gap:8px}
+.portrait-deck .pose-sheet figcaption {font-size:20px}
+
+.workshop-spread .opening {width:100%;box-sizing:border-box}
+.workshop-spread .opening-title {font-size:20px}
+.workshop-spread .opening button {font-size:24px;min-height:54px}
+.workshop-spread .sample {font-size:22px}
+.workshop-spread .sample small {font-size:16px}
+.workshop-spread .cat-stage {min-height:285px;padding-top:66px}

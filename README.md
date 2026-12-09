@@ -18,6 +18,7 @@ npm run preview
 ## 页面
 
 - `/#/` 首页
+- `/#/events` 各期活动目录
 - `/#/events/01` 本期活动与交互概念
 - `/#/events/01/outline` 完整大纲，可打印／下载 Markdown
 - `/#/events/01/slides?slide=1` Reveal.js 演示
@@ -26,13 +27,11 @@ npm run preview
 
 ## 内容维护
 
-- `src/content/event.ts`：活动信息、建议时间线、角色状态、12 页演示。
-- `src/content/outline.md`：完整大纲正文。
-- `src/styles.css`：网站／演示／打印主题。
-- `docs/PRD.md`：产品需求。
-- `docs/verification.md`：实际验证记录与限制。
+[活动计划](docs/README.md)是整个系列及各期策划的唯一事实来源。按[维护规则](AGENTS.md)在 docs/ 中完成活动设计。需要更新网站时，开发者或 AI 阅读后实现页面，文档改动需要同步到代码。
 
-大纲内完整策划文本独立维护；若修改时间、人数等事实，需同步核对正文。日期尚待确定，4 小时与 4–6 人为策划建议。概念动画不录音、不调用 Hex。没有私人演讲者备注、用户数据或密钥。
+- [网站需求](docs/site/PRD.md)与[历史验证记录](docs/site/verification.md)归入 docs/site。
+- src/series 负责系列首页和各期目录，src/App.tsx 提供导航和路由。
+- src/events/index.ts 注册各期，src/events/01 负责第一期的页面、内容、样式和演示。
 
 ## GitHub Pages
 
@@ -52,4 +51,4 @@ npm run test:e2e
 
 ## 素材与来源
 
-角色为本站原创 CSS 抽象占位，不代表活动最终角色。无第三方图片或在线字体。Hex 与 KuroCat 仅作为参考链接；未打包其代码或素材。使用 React、Vite、React Router、Reveal.js、react-markdown、remark-gfm、Lucide 等开源依赖；相应许可见各依赖。
+首页的机械字键台使用 Three.js 本地渲染。开场样机展示使用来自 KuroCat 的黑猫图像，许可随站保存在 [KuroCat-LICENSE.txt](public/KuroCat-LICENSE.txt)。活动页与演示共用黑猫的待机、听写和交稿动作。
